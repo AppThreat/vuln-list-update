@@ -1,0 +1,29 @@
+nvd/types.go
+  s_7318da1b9edd46::t_364d4584549fa6 35-43
+nvd/nvd.go
+  s_7318da1b9edd46::t_364d4584549fa6 28-33,111-125,144-145,147-149,296-307,309
+  s_7318da1b9edd46::t_4c3b069283f925 308
+nvd/testdata/golden/nvd/2022/CVE-2022-3704.json
+  s_7318da1b9edd46::t_343c3e45e3488b 1-162
+nvd/nvd_test.go
+  s_7318da1b9edd46::t_2afea6e3b6842e 39-41,60-62,79-82
+  s_7318da1b9edd46::t_8f8fa0015c1620 48,69,89,162-164,166-167
+nvd/testdata/fixtures/disputedResp.json
+  s_7318da1b9edd46::t_8f8fa0015c1620 1-234
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "205f45c7a6f4236557de48e409c1872befd8d42f",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
