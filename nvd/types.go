@@ -32,6 +32,15 @@ type Cve struct {
 	Configurations    []Configuration `json:"configurations,omitempty"`
 	References        []Reference     `json:"references"`
 	VendorComments    []VendorComment `json:"vendorComments,omitempty"`
+	CveTags           []CveTag        `json:"cveTags,omitempty"`
+}
+
+// CveTag is a CNA's statement about a CVE record, such as "disputed". NVD
+// returns it in cveTags; vulnerability-db reads the disputed tag to drop
+// other sources' rows of a contested report.
+type CveTag struct {
+	SourceIdentifier string   `json:"sourceIdentifier,omitempty"`
+	Tags             []string `json:"tags,omitempty"`
 }
 
 type LangString struct {

@@ -36,14 +36,16 @@ func TestUpdate(t *testing.T) {
 			lastUpdatedTime:   time.Date(2023, 11, 26, 0, 0, 0, 0, time.UTC),
 			fakeTimeNow:       time.Date(2023, 11, 28, 0, 0, 0, 0, time.UTC),
 			respFiles: map[string]string{
-				"resultsPerPage=1&startIndex=0":  "testdata/fixtures/rootResp.json",
-				"resultsPerPage=10&startIndex=0": "testdata/fixtures/respPageFull.json",
+				"resultsPerPage=1&startIndex=0":                  "testdata/fixtures/rootResp.json",
+				"resultsPerPage=10&startIndex=0":                 "testdata/fixtures/respPageFull.json",
+				"cveTag=disputed&resultsPerPage=10&startIndex=0": "testdata/fixtures/disputedResp.json",
 			},
 			respStatus: 200,
 			wantFiles: []string{
 				filepath.Join("nvd", "2020", "CVE-2020-8167.json"),
 				filepath.Join("nvd", "2021", "CVE-2021-22903.json"),
 				filepath.Join("nvd", "2021", "CVE-2021-3881.json"),
+				filepath.Join("nvd", "2022", "CVE-2022-3704.json"),
 				"last_updated.json",
 			},
 		},
@@ -55,14 +57,16 @@ func TestUpdate(t *testing.T) {
 			lastUpdatedTime:   time.Date(2023, 11, 26, 0, 0, 0, 0, time.UTC),
 			fakeTimeNow:       time.Date(2023, 11, 28, 0, 0, 0, 0, time.UTC),
 			respFiles: map[string]string{
-				"resultsPerPage=1&startIndex=0":  "testdata/fixtures/rootResp.json",
-				"resultsPerPage=10&startIndex=0": "testdata/fixtures/respPageFull.json",
+				"resultsPerPage=1&startIndex=0":                  "testdata/fixtures/rootResp.json",
+				"resultsPerPage=10&startIndex=0":                 "testdata/fixtures/respPageFull.json",
+				"cveTag=disputed&resultsPerPage=10&startIndex=0": "testdata/fixtures/disputedResp.json",
 			},
 			respStatus: 403,
 			wantFiles: []string{
 				filepath.Join("nvd", "2020", "CVE-2020-8167.json"),
 				filepath.Join("nvd", "2021", "CVE-2021-22903.json"),
 				filepath.Join("nvd", "2021", "CVE-2021-3881.json"),
+				filepath.Join("nvd", "2022", "CVE-2022-3704.json"),
 				"last_updated.json",
 			},
 		},
@@ -72,15 +76,17 @@ func TestUpdate(t *testing.T) {
 			lastUpdatedTime:   time.Date(2023, 11, 26, 0, 0, 0, 0, time.UTC),
 			fakeTimeNow:       time.Date(2023, 11, 28, 0, 0, 0, 0, time.UTC),
 			respFiles: map[string]string{
-				"resultsPerPage=1&startIndex=0": "testdata/fixtures/rootResp.json",
-				"resultsPerPage=2&startIndex=0": "testdata/fixtures/respPage1.json",
-				"resultsPerPage=2&startIndex=2": "testdata/fixtures/respPage2.json",
+				"resultsPerPage=1&startIndex=0":                 "testdata/fixtures/rootResp.json",
+				"resultsPerPage=2&startIndex=0":                 "testdata/fixtures/respPage1.json",
+				"resultsPerPage=2&startIndex=2":                 "testdata/fixtures/respPage2.json",
+				"cveTag=disputed&resultsPerPage=2&startIndex=0": "testdata/fixtures/disputedResp.json",
 			},
 			respStatus: 200,
 			wantFiles: []string{
 				filepath.Join("nvd", "2020", "CVE-2020-8167.json"),
 				filepath.Join("nvd", "2021", "CVE-2021-22903.json"),
 				filepath.Join("nvd", "2021", "CVE-2021-3881.json"),
+				filepath.Join("nvd", "2022", "CVE-2022-3704.json"),
 				"last_updated.json",
 			},
 		},
@@ -153,11 +159,12 @@ func TestUpdate(t *testing.T) {
 					require.Equal(t, tt.wantApiKey, gotApiKey)
 				}
 
-				var filePath string
+				// The longest matching key wins, so a tag query is not served
+				// the page that only shares its paging parameters.
+				var filePath, matched string
 				for params, path := range tt.respFiles {
-					if strings.Contains(req.URL.String(), params) {
-						filePath = path
-						break
+					if strings.Contains(req.URL.String(), params) && len(params) > len(matched) {
+						filePath, matched = path, params
 					}
 				}
 				if filePath == "" {
