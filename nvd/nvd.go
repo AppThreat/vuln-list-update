@@ -25,6 +25,12 @@ const (
 	apiKeyEnvName     = "NVD_API_KEY"
 )
 
+// refreshedCveTags are the CVE tags whose records are fetched again on every
+// run. The time windows only bring in records modified since the last run, so
+// the files written before cveTags was kept carry no tag; fetching every
+// tagged record each run writes the tag into them and keeps it current.
+var refreshedCveTags = []string{"disputed"}
+
 type Option func(*Updater)
 
 func WithLastModEndDate(lastModEndDate time.Time) Option {
@@ -102,6 +108,21 @@ func (u Updater) Update() error {
 		totalEntries += totalResults
 	}
 
+	for _, tag := range refreshedCveTags {
+		slog.Info("Fetching NVD entries by CVE tag...", slog.String("tag", tag))
+		totalResults := 1
+		for startIndex := 0; startIndex < totalResults; startIndex += u.maxResultsPerPage {
+			entryURL, err := urlWithTag(u.baseURL, startIndex, u.maxResultsPerPage, tag)
+			if err != nil {
+				return xerrors.Errorf("unable to get url for the %q tag: %w", tag, err)
+			}
+			if totalResults, err = u.saveEntries(entryURL); err != nil {
+				return xerrors.Errorf("unable to save CVEs tagged %q: %w", tag, err)
+			}
+			slog.Info("Fetched NVD entries by CVE tag", slog.String("tag", tag), slog.Int("total", totalResults), slog.Int("start_index", startIndex))
+		}
+	}
+
 	// If NVD didn't return records for all intervals
 	// we shouldn't update the last update as it might be a bug.
 	if totalEntries == 0 {
@@ -120,7 +141,12 @@ func (u Updater) saveEntry(interval TimeInterval, startIndex int) (int, error) {
 	if err != nil {
 		return 0, xerrors.Errorf("unable to get url with query parameters: %w", err)
 	}
+	return u.saveEntries(entryURL)
+}
 
+// saveEntries fetches one page of results and writes each CVE to its year's
+// directory, returning NVD's total result count for the query.
+func (u Updater) saveEntries(entryURL string) (int, error) {
 	entry, err := u.fetchEntry(entryURL)
 	if err != nil {
 		return 0, xerrors.Errorf("unable to get entry for %q: %w", entryURL, err)
@@ -265,5 +291,19 @@ func urlWithParams(baseUrl string, startIndex, resultsPerPage int, interval Time
 		return "", xerrors.Errorf("unable to decode query params: %w", err)
 	}
 	u.RawQuery = decoded
+	return u.String(), nil
+}
+
+// urlWithTag builds the query for one page of the records carrying a CVE tag.
+func urlWithTag(baseUrl string, startIndex, resultsPerPage int, tag string) (string, error) {
+	u, err := url.Parse(baseUrl)
+	if err != nil {
+		return "", xerrors.Errorf("unable to parse %q base url: %w", baseUrl, err)
+	}
+	q := u.Query()
+	q.Set("cveTag", tag)
+	q.Set("startIndex", strconv.Itoa(startIndex))
+	q.Set("resultsPerPage", strconv.Itoa(resultsPerPage))
+	u.RawQuery = q.Encode()
 	return u.String(), nil
 }
