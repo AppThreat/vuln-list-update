@@ -1,0 +1,19 @@
+.github/workflows/squash.yml
+  s_07ab2b96afbe70::t_38d7242e863041 21-27,34-66,70-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6ac49c99f3d339ffdbef8f9821185c860f03f34d",
+  "prompts": {},
+  "sessions": {
+    "s_07ab2b96afbe70": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_4c55187f-709a-4cba-bcd8-8a34894222f8",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
