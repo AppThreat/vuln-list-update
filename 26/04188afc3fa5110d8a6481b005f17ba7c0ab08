@@ -1,0 +1,49 @@
+.github/workflows/update.yml
+  s_0cb376f166bfad::t_482f996b7716f8 87-90
+README.md
+  s_0cb376f166bfad::t_6be0287871b8fe 23,37-38,41
+anolis/anolis.go
+  s_0cb376f166bfad::t_636af6deb4958e 1-304
+anolis/anolis_test.go
+  s_e2efdd49f2b559::t_61615327e0e90d 1-182
+anolis/testdata/golden/ANSA-2021:0030.json
+  s_0cb376f166bfad::t_951bafeb622dc8 1-31
+anolis/testdata/golden/ANSA-2023:0002.json
+  s_0cb376f166bfad::t_3dc40c7533266a 1-35
+anolis/testdata/golden/ANSA-2026:1169.json
+  s_0cb376f166bfad::t_9708059fae24b5 1-27
+anolis/testdata/updateinfo_7.xml
+  s_0cb376f166bfad::t_0f217d69f3be47 1-46
+anolis/testdata/updateinfo_8.xml
+  s_0cb376f166bfad::t_14a6e09abfe37f 1-143
+anolis/types.go
+  s_0cb376f166bfad::t_59ef067fc84939 1-86
+go.mod
+  s_0cb376f166bfad::t_9f1870c863562f 15
+main.go
+  s_0cb376f166bfad::t_693ce3705e531b 16,45,219-224
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2604188afc3fa5110d8a6481b005f17ba7c0ab08",
+  "prompts": {},
+  "sessions": {
+    "s_0cb376f166bfad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe27f5f6-4694-4b85-b55d-421de68e0181",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
