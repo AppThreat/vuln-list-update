@@ -1,0 +1,21 @@
+.github/workflows/update.yml
+  s_1bab5938ab1c9c::t_4dc5f1df4606da 128-129
+redhat/securitydataapi/redhat.go
+  s_1bab5938ab1c9c::t_4dc5f1df4606da 24-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ffa7005d9cd55ae63e76395f0a3b317144f1b4a6",
+  "prompts": {},
+  "sessions": {
+    "s_1bab5938ab1c9c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "84320565-0e32-4b97-9625-0805444c156f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
