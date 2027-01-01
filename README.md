@@ -20,6 +20,7 @@ vuln-list-update -target <target>
 | `alpine` | Alpine issue tracker | `alpine` |
 | `alpine-unfixed` | Alpine secfixes tracker | `alpine-unfixed` |
 | `amazon` | Amazon Linux ALAS updateinfo | `amazon` |
+| `anolis` | Anolis OS updateinfo (`mirrors.openanolis.cn`) | `anolis` |
 | `arch-linux` | Arch Linux security tracker | `arch-linux` |
 | `bottlerocket` | Bottlerocket updateinfo (`advisories.bottlerocket.aws`) | `bottlerocket` |
 | `chainguard` | Chainguard secdb | `chainguard` |
@@ -33,10 +34,11 @@ vuln-list-update -target <target>
 | `wolfi` | Wolfi secdb | `wolfi` |
 
 `bottlerocket` and `oracle-oval` are additions carried by this fork (ported
-from upstream aquasecurity PRs #406 and #441). Sources whose data
+from upstream aquasecurity PRs #406 and #441), and so is `anolis`, which has
+no OSV feed. Sources whose data
 vulnerability-db ingests directly or through OSV feeds instead (osv, seal,
 github-advisories, gitlab/glad, kevc, cwe, mariner, minimos, redhat-csaf,
-eoldates, echo) are deliberately not carried. Seal in particular is read by
+eoldates, echo, mageia, openeuler) are deliberately not carried. Seal in particular is read by
 vulnerability-db straight from the `vulnfeed.sealsecurity.io` zips, so this
 repository does not mirror it.
 

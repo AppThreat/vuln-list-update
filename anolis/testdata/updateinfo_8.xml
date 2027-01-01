@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<updates>
+  <update author="os@lists.openanolis.cn" from="os@lists.openanolis.cn" status="stable" type="security" version="1.0">
+    <id>ANSA-2021:0030</id>
+    <title>ANSA-2021:0030: bind security update (Important)</title>
+    <issued date="2021-07-16" />
+    <updated date="2021-07-16 09:58:06" timestamp="1626400686" />
+    <rights>Openanolis Community</rights>
+    <release>Anolis OS</release>
+    <severity>Important</severity>
+    <summary>bind security update</summary>
+    <description>Package updates are available for Anolis 8 that fix the following vulnerabilities:
+
+CVE-2021-25214:
+In BIND 9.8.5 -&gt; 9.8.8, 9.9.3 -&gt; 9.11.29, 9.12.0 -&gt; 9.16.13, and versions BIND 9.9.3-S1 -&gt; 9.11.29-S</description>
+    <references>
+      <reference href="http://mirrors.openanolis.cn/anolis/8.4/cve/ansa-2021-0030.xml" id="ANSA-2021:0030" type="ANOLIS8.4" />
+      <reference href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-25214" cvss3="6.5/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H" id="CVE-2021-25214" type="cve" />
+      <reference href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-25215" cvss3="7.5/CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H" id="CVE-2021-25215" type="cve" />
+    </references>
+    <pkglist>
+      <collection short="anolis8.4">
+        <name>Anolis 8</name>
+        <package arch="aarch64" epoch="" name="bind" version="9.11.26" release="4.an8_4" repo="AppStream" src="">
+          <filename>bind-9.11.26-4.an8_4.aarch64.rpm</filename>
+        </package>
+        <package arch="src" epoch="" name="bind" version="9.11.26" release="4.an8_4" repo="BaseOS" src="">
+          <filename>bind-9.11.26-4.an8_4.src.rpm</filename>
+        </package>
+        <package arch="x86_64" epoch="" name="bind" version="9.11.26" release="4.an8_4" repo="AppStream" src="">
+          <filename>bind-9.11.26-4.an8_4.x86_64.rpm</filename>
+        </package>
+        <package arch="aarch64" epoch="" name="bind-chroot" version="9.11.26" release="4.an8_4" repo="AppStream" src="">
+          <filename>bind-chroot-9.11.26-4.an8_4.aarch64.rpm</filename>
+        </package>
+        <package arch="x86_64" epoch="" name="bind-chroot" version="9.11.26" release="4.an8_4" repo="AppStream" src="">
+          <filename>bind-chroot-9.11.26-4.an8_4.x86_64.rpm</filename>
+        </package>
+      </collection>
+    </pkglist>
+  </update>
+  <update author="os@lists.openanolis.cn" from="os@lists.openanolis.cn" status="stable" type="security" version="1.0">
+    <id>ANBA-2022:0088</id>
+    <title>ANBA-2022:0088: tzdata bug fix and enhancement update (Bug Fix)</title>
+    <issued date="2022-03-25" />
+    <updated date="2022-03-25 17:07:46" timestamp="1648199266" />
+    <rights>Openanolis Community</rights>
+    <release>Anolis OS</release>
+    <severity>Bug Fix</severity>
+    <summary>tzdata bug fix and enhancement update</summary>
+    <description>Package updates for bug fix.</description>
+    <pkglist>
+      <collection short="anolis8.5">
+        <name>Anolis 8</name>
+        <package arch="noarch" epoch="" name="tzdata" version="2022a" release="1.an8" repo="BaseOS" src="">
+          <filename>tzdata-2022a-1.an8.noarch.rpm</filename>
+        </package>
+        <package arch="src" epoch="" name="tzdata" version="2022a" release="1.an8" repo="BaseOS" src="">
+          <filename>tzdata-2022a-1.an8.src.rpm</filename>
+        </package>
+        <package arch="noarch" epoch="" name="tzdata-java" version="2022a" release="1.an8" repo="AppStream" src="">
+          <filename>tzdata-java-2022a-1.an8.noarch.rpm</filename>
+        </package>
+      </collection>
+    </pkglist>
+  </update>
+  <update author="os@lists.openanolis.cn" from="os@lists.openanolis.cn" status="stable" type="security" version="1.0">
+    <id>ANSA-2026:1169</id>
+    <title>ANSA-2026:1169: perl-DBI security update (Important)</title>
+    <issued date="2026-08-18" />
+    <updated date="2026-08-18 17:06:02" timestamp="1787043962" />
+    <rights>Openanolis Community</rights>
+    <release>Anolis OS</release>
+    <severity>Important</severity>
+    <summary>perl-DBI security update</summary>
+    <description>Package updates are available for Anolis 8 that fix the following vulnerabilities:
+
+CVE-2026-14380:
+DBI versions before 1.650 for Perl are vulnerable to code injection via caller-influenced Profile.
+W</description>
+    <references>
+      <reference href="http://mirrors.openanolis.cn/anolis/8.5/updateinfo/ansa-2026-1169.xml" id="ANSA-2026:1169" type="ANOLIS8" />
+      <reference href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-14380" cvss3="8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H" id="CVE-2026-14380" type="cve" />
+      <reference href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-14739" cvss3="8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H" id="CVE-2026-14739" type="cve" />
+    </references>
+    <pkglist>
+      <collection short="anolis8.10">
+        <name>Anolis 8</name>
+        <module name="perl-DBI" stream="1.641" version="8100020260812071041" context="5d2e4ab5" />
+        <package arch="aarch64" epoch="0" name="perl-DBI" version="1.641" release="8.module+an8.10.0+11458+011a02c0" repo="AppStream" src="">
+          <filename>perl-DBI-1.641-8.module+an8.10.0+11458+011a02c0.aarch64.rpm</filename>
+        </package>
+        <package arch="loongarch64" epoch="0" name="perl-DBI" version="1.641" release="8.module+an8.10.0+11458+011a02c0" repo="AppStream" src="">
+          <filename>perl-DBI-1.641-8.module+an8.10.0+11458+011a02c0.loongarch64.rpm</filename>
+        </package>
+        <package arch="src" epoch="0" name="perl-DBI" version="1.641" release="8.module+an8.10.0+11458+011a02c0" repo="AppStream" src="">
+          <filename>perl-DBI-1.641-8.module+an8.10.0+11458+011a02c0.src.rpm</filename>
+        </package>
+        <package arch="x86_64" epoch="0" name="perl-DBI" version="1.641" release="8.module+an8.10.0+11458+011a02c0" repo="AppStream" src="">
+          <filename>perl-DBI-1.641-8.module+an8.10.0+11458+011a02c0.x86_64.rpm</filename>
+        </package>
+      </collection>
+    </pkglist>
+  </update>
+  <update author="os@lists.openanolis.cn" from="os@lists.openanolis.cn" status="stable" type="security" version="1.0">
+    <id>ANSA-2026:1169</id>
+    <title>ANSA-2026:1169: perl-DBI security update (Important)</title>
+    <issued date="2026-08-18" />
+    <updated date="2026-08-18 17:06:02" timestamp="1787043962" />
+    <rights>Openanolis Community</rights>
+    <release>Anolis OS</release>
+    <severity>Important</severity>
+    <summary>perl-DBI security update</summary>
+    <description>Package updates are available for Anolis 8 that fix the following vulnerabilities:
+
+CVE-2026-14380:
+DBI versions before 1.650 for Perl are vulnerable to code injection via caller-influenced Profile.
+W</description>
+    <references>
+      <reference href="http://mirrors.openanolis.cn/anolis/8.5/updateinfo/ansa-2026-1169.xml" id="ANSA-2026:1169" type="ANOLIS8" />
+      <reference href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-14380" cvss3="8.8/CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H" id="CVE-2026-14380" type="cve" />
+      <reference href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-14739" cvss3="8.1/CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H" id="CVE-2026-14739" type="cve" />
+    </references>
+    <pkglist>
+      <collection short="anolis8.10">
+        <name>Anolis 8</name>
+        <module name="perl-DBI" stream="1.641" version="8100020260812071041" context="5d2e4ab5" />
+        <package arch="aarch64" epoch="0" name="perl-DBI" version="1.641" release="8.module+an8.10.0+11458+011a02c0" repo="AppStream" src="">
+          <filename>perl-DBI-1.641-8.module+an8.10.0+11458+011a02c0.aarch64.rpm</filename>
+        </package>
+        <package arch="loongarch64" epoch="0" name="perl-DBI" version="1.641" release="8.module+an8.10.0+11458+011a02c0" repo="AppStream" src="">
+          <filename>perl-DBI-1.641-8.module+an8.10.0+11458+011a02c0.loongarch64.rpm</filename>
+        </package>
+        <package arch="src" epoch="0" name="perl-DBI" version="1.641" release="8.module+an8.10.0+11458+011a02c0" repo="AppStream" src="">
+          <filename>perl-DBI-1.641-8.module+an8.10.0+11458+011a02c0.src.rpm</filename>
+        </package>
+        <package arch="x86_64" epoch="0" name="perl-DBI" version="1.641" release="8.module+an8.10.0+11458+011a02c0" repo="AppStream" src="">
+          <filename>perl-DBI-1.641-8.module+an8.10.0+11458+011a02c0.x86_64.rpm</filename>
+        </package>
+      </collection>
+    </pkglist>
+  </update>
+</updates>

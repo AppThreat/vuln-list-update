@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<updates>
+  <update author="os@lists.openanolis.cn" from="os@lists.openanolis.cn" status="stable" type="security" version="1.0">
+    <id>ANSA-2023:0002</id>
+    <title>ANSA-2023:0002: ANSA: kernel security and bug fix update: kernel-4.19.91-27 (Important)</title>
+    <issued date="2023-01-04" />
+    <updated date="2023-01-04 14:59:36" timestamp="1672815576" />
+    <rights>Openanolis Community</rights>
+    <release>Anolis OS</release>
+    <severity>Important</severity>
+    <summary>ANSA: kernel security and bug fix update: kernel-4.19.91-27</summary>
+    <description>The Linux kernel, based on version 4.19.91, heavily modified with backports.
+
+CVE-2021-33656:
+When setting font with malicous data by ioctl cmd PIO_FONT,kernel will write memory out of bounds.
+
+CVE-20</description>
+    <references>
+      <reference href="http://mirrors.openanolis.cn/anolis/7.9/updateinfo/ansa-2023-0002.xml" id="ANSA-2023:0002" type="ANOLIS7" />
+      <reference href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-33656" cvss3="6.8/CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H" id="CVE-2021-33656" type="cve" />
+      <reference href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-4037" cvss3="4.4/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N" id="CVE-2021-4037" type="cve" />
+      <reference href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-4159" cvss3="4.4/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N" id="CVE-2021-4159" type="cve" />
+      <reference href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-46719.1" cvss3="5.5/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H" id="CVE-2024-46719.1" type="cve" />
+    </references>
+    <pkglist>
+      <collection short="anolis7.9">
+        <name>Anolis 7</name>
+        <package arch="aarch64" epoch="" name="bpftool" version="4.19.91" release="27.an7" repo="Plus" src="">
+          <filename>bpftool-4.19.91-27.an7.aarch64.rpm</filename>
+        </package>
+        <package arch="x86_64" epoch="" name="bpftool" version="4.19.91" release="27.an7" repo="Plus" src="">
+          <filename>bpftool-4.19.91-27.an7.x86_64.rpm</filename>
+        </package>
+        <package arch="aarch64" epoch="" name="kernel" version="4.19.91" release="27.an7" repo="Plus" src="">
+          <filename>kernel-4.19.91-27.an7.aarch64.rpm</filename>
+        </package>
+        <package arch="src" epoch="" name="kernel" version="4.19.91" release="27.an7" repo="Plus" src="">
+          <filename>kernel-4.19.91-27.an7.src.rpm</filename>
+        </package>
+        <package arch="x86_64" epoch="" name="kernel" version="4.19.91" release="27.an7" repo="Plus" src="">
+          <filename>kernel-4.19.91-27.an7.x86_64.rpm</filename>
+        </package>
+      </collection>
+    </pkglist>
+  </update>
+</updates>

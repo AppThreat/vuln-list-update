@@ -85,6 +85,10 @@ jobs:
       run: ./vuln-list-update -target bottlerocket
 
     - if: always()
+      name: Anolis OS Security Advisories
+      run: ./vuln-list-update -target anolis
+
+    - if: always()
       name: Oracle Linux OVAL
       run: ./vuln-list-update -target oracle-oval
 
