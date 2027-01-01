@@ -21,8 +21,10 @@ const (
 	wait        = 1
 	retry       = 20 // Red Hat Security Data API is unstable
 
-	// fetchTimeout limits fetching of a single year.
-	fetchTimeout = 40 * time.Minute
+	// fetchTimeout limits fetching of a single year. The API delivers about
+	// 520 CVEs a minute at this concurrency, so the 30,000 CVEs of 2026 need
+	// about an hour.
+	fetchTimeout = 90 * time.Minute
 )
 
 func Update(years []int) error {
