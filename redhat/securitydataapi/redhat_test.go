@@ -16,3 +16,11 @@ func TestRetryBudgetFitsFetchTimeout(t *testing.T) {
 		"worst-case retry wait for one URL (%s) must stay well below fetchTimeout (%s)",
 		utils.MaxRetryWait(retry), fetchTimeout)
 }
+
+// A year without any published CVEs gives an empty list of URLs, which must
+// not be treated as an error.
+func TestRetrieveRedhatCveDetailsWithoutURLs(t *testing.T) {
+	cves, err := retrieveRedhatCveDetails(nil)
+	assert.NoError(t, err)
+	assert.Empty(t, cves)
+}

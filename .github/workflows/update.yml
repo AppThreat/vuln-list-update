@@ -88,9 +88,15 @@ jobs:
       name: Oracle Linux OVAL
       run: ./vuln-list-update -target oracle-oval
 
+    # A step commits only after every year in its list has been fetched, so a
+    # failing year also discards the other years in the same step.
     - if: always()
-      name: Red Hat Security Data API 2024-2026
-      run: ./vuln-list-update -target redhat -years 2024,2025,2026
+      name: Red Hat Security Data API 2024-2025
+      run: ./vuln-list-update -target redhat -years 2024,2025
+
+    - if: always()
+      name: Red Hat Security Data API 2027
+      run: ./vuln-list-update -target redhat -years 2027
 
     - if: always()
       name: Red Hat Security Data API 2023
@@ -119,3 +125,8 @@ jobs:
       name: SUSE CVRF
       run: ./vuln-list-update -target suse-cvrf
 
+    # 2026 has the most entries and can exceed the fetch time limit on every
+    # retry, so it runs last, where it cannot delay the other targets.
+    - if: always()
+      name: Red Hat Security Data API 2026
+      run: ./vuln-list-update -target redhat -years 2026
