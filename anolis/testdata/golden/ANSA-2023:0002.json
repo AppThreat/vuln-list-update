@@ -1,0 +1,35 @@
+{
+  "id": "ANSA-2023:0002",
+  "title": "ANSA-2023:0002: ANSA: kernel security and bug fix update: kernel-4.19.91-27 (Important)",
+  "product": "Anolis 7",
+  "issued": "2023-01-04",
+  "updated": "2023-01-04 14:59:36",
+  "severity": "Important",
+  "description": "The Linux kernel, based on version 4.19.91, heavily modified with backports.\n\nCVE-2021-33656:\nWhen setting font with malicous data by ioctl cmd PIO_FONT,kernel will write memory out of bounds.\n\nCVE-20",
+  "cves": [
+    {
+      "id": "CVE-2021-33656",
+      "cvss3": "6.8/CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    },
+    {
+      "id": "CVE-2021-4037",
+      "cvss3": "4.4/CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+    },
+    {
+      "id": "CVE-2021-4159",
+      "cvss3": "4.4/CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bpftool",
+      "version": "4.19.91",
+      "release": "27.an7"
+    },
+    {
+      "name": "kernel",
+      "version": "4.19.91",
+      "release": "27.an7"
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import (
 	"github.com/appthreat/vuln-list-update/alpine"
 	alpineunfixed "github.com/appthreat/vuln-list-update/alpine-unfixed"
 	"github.com/appthreat/vuln-list-update/amazon"
+	"github.com/appthreat/vuln-list-update/anolis"
 	arch_linux "github.com/appthreat/vuln-list-update/arch"
 	"github.com/appthreat/vuln-list-update/bottlerocket"
 	"github.com/appthreat/vuln-list-update/chainguard"
@@ -41,7 +42,7 @@ const (
 
 var (
 	target = flag.String("target", "", "update target (nvd, alpine, alpine-unfixed, redhat, "+
-		"debian, ubuntu, amazon, bottlerocket, oracle-oval, suse-cvrf, photon, arch-linux, wolfi, chainguard)")
+		"debian, ubuntu, amazon, anolis, bottlerocket, oracle-oval, suse-cvrf, photon, arch-linux, wolfi, chainguard)")
 	years        = flag.String("years", "", "update years (only redhat)")
 	targetUri    = flag.String("target-uri", "", "alternative repository URI (only glad)")
 	targetBranch = flag.String("target-branch", "", "alternative repository branch (only glad)")
@@ -215,6 +216,12 @@ func run() error {
 			return xerrors.Errorf("Chainguard update error: %w", err)
 		}
 		commitMsg = "Chainguard Security Data"
+	case "anolis":
+		ac := anolis.NewConfig()
+		if err := ac.Update(); err != nil {
+			return xerrors.Errorf("Anolis OS update error: %w", err)
+		}
+		commitMsg = "Anolis OS Security Advisories"
 	case "bottlerocket":
 		bc := bottlerocket.NewConfig()
 		if err := bc.Update(); err != nil {
