@@ -125,8 +125,8 @@ jobs:
       name: SUSE CVRF
       run: ./vuln-list-update -target suse-cvrf
 
-    # 2026 has the most entries and can exceed the fetch time limit on every
-    # retry, so it runs last, where it cannot delay the other targets.
+    # 2026 has the most entries and takes about an hour for each attempt, so it
+    # runs last, where it cannot delay the other targets.
     - if: always()
       name: Red Hat Security Data API 2026
       run: ./vuln-list-update -target redhat -years 2026
